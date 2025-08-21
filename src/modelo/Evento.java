@@ -7,6 +7,7 @@ import utilitario.EventoDAO;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.format.DateTimeFormatter;
 
 
 public class Evento {
@@ -24,10 +25,8 @@ public class Evento {
     }
     //public Integer Categorias;
     private List<Usuario> participantes = new ArrayList<>();
-    public boolean jaOcorreu() {
-        return LocalDateTime.now().isAfter(horario);
-    }
-    List<Evento> eventos = EventoDAO.carregar();
+
+    //List<Evento> eventos = EventoDAO.carregar();
 
     public Evento (String nome, String endereco, Categoria categoria, LocalDateTime horario, String descricao) {
         this.nome = nome;
@@ -40,17 +39,37 @@ public class Evento {
 
     public String getNome() { return nome; }
     public String getEndereco() { return endereco; }
-    //public String getCategoria() { return categoria; }
+    //public String getCategoria() { return categoria; } //ideia ruim usar string
     public LocalDateTime getHorario() { return horario; }
     public String getDescricao() { return descricao; }
     public Categoria getCategoria() { return categoria; }
+
 
     //public String getCategoriasAsString() {
     //    return String.join(", ", categorias);
     //}
 
+
+    public void confirmarPresenca(Usuario usuario) {
+        if (!participantes.contains(usuario)) {
+            participantes.add(usuario);
+        }
+    }
+
+    public void cancelarPresenca(Usuario usuario) {
+        participantes.remove(usuario);
+    }
+
+    @Override
     public String toString() {
-        return categoria + " ~" + nome + "~" + " em " + endereco + " em " + horario + "\nMais infos: " + descricao;
+        StringBuilder sb = new StringBuilder();
+        if (!participantes.isEmpty()) {
+            sb.append("\n   Participantes: ");
+            for (Usuario u : participantes) {
+                sb.append(u.getNome()).append(" ");
+            }
+        }
+        return nome + " | " + categoria + " | " + endereco + " | " + horario + " | " + descricao;
     }
 }
 

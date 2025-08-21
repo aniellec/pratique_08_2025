@@ -30,6 +30,8 @@ public class EventoDAO {
         List<Evento> eventos = new ArrayList<>();
         File f = new File(ARQUIVO);
 
+        eventos.sort(Comparator.comparing(Evento::getHorario));
+
         if (!f.exists()) {
             try {
                 f.createNewFile(); // cria o arquivo caso não exista
