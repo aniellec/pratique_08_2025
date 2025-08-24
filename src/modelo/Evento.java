@@ -2,7 +2,7 @@ package modelo;
 
 //deve ter no minimo nome, endereço, categoria, horário e descrição de cada evento
 
-import utilitario.EventoDAO;
+//import utilitario.EventoDAO;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -35,6 +35,7 @@ public class Evento {
         this.horario = horario;
         this.descricao = descricao;
         //this.categorias = categorias;
+        this.participantes = new ArrayList<>();
     }
 
     public String getNome() { return nome; }
@@ -43,12 +44,19 @@ public class Evento {
     public LocalDateTime getHorario() { return horario; }
     public String getDescricao() { return descricao; }
     public Categoria getCategoria() { return categoria; }
-
+    public List<Usuario> getParticipantes() { return participantes; }
 
     //public String getCategoriasAsString() {
     //    return String.join(", ", categorias);
     //}
 
+    public boolean jaOcorreu() {
+        return LocalDateTime.now().isAfter(horario);
+    }
+
+    public boolean estaParticipando(Usuario usuario) {
+        return participantes.contains(usuario);
+    }
 
     public void confirmarPresenca(Usuario usuario) {
         if (!participantes.contains(usuario)) {
@@ -60,16 +68,29 @@ public class Evento {
         participantes.remove(usuario);
     }
 
+
     @Override
     public String toString() {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        String status = " (não ocorreu ainda)";
+
+        if (jaOcorreu()) {
+            status = " (já ocorreu)";
+        }
         StringBuilder sb = new StringBuilder();
+        sb.append(nome)
+                .append(" | ").append(categoria)
+                .append(" | ").append(endereco)
+                .append(" | ").append(horario.format(fmt))
+                .append(" | ").append(descricao)
+                .append(status);
         if (!participantes.isEmpty()) {
             sb.append("\n   Participantes: ");
             for (Usuario u : participantes) {
                 sb.append(u.getNome()).append(" ");
             }
         }
-        return nome + " | " + categoria + " | " + endereco + " | " + horario + " | " + descricao;
+        return sb.toString();
     }
 }
 
